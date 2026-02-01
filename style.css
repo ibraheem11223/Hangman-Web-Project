@@ -1,0 +1,192 @@
+/* Sets the box-sizing property of all elements to border-box, 
+which includes the padding and border widths in the total width and height of an element */
+* {
+    box-sizing: border-box;
+  }
+
+  /* Sets the background color, font family, text color, and other styles for the entire body of the webpage */
+  body {
+    color: rgb(0, 0, 0);
+    font-family: Arial, Helvetica, sans-serif;/*OVERALL BODY EDIT*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 80vh;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .container{
+    font-size: 100%;
+    text-align: center;
+    background-color: #000000;
+    background-size: contain;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .Back{
+    font-size: 100%;
+    background-image: url(./images.jpg);
+    background-size : 100% 130%;
+    -webkit-text-fill-color: transparent;
+  }
+  /* Sets the margin for the h1 heading */
+  h1 {
+    margin: 20px 0 0;/*HEADING*/
+  }
+  
+  /* Sets the padding, position, margin, height, and width for the overall game container */
+  .game-container {
+    padding: 20px 30px; /*OVERALL GAME CONTAINER*/
+    position: relative;
+    margin: auto;
+    height: 350px;
+    width: 450px;
+    color: azure;
+  }
+
+  /* Sets the fill, stroke, stroke-width, stroke-linecap, and display properties for the figure container */
+  .figure-container {/*THE AREA WHERE FIGURE HAS BEEN DRAWN*/
+    fill: transparent;
+    stroke: rgb(0, 0, 0);
+    stroke-width: 4px;
+    stroke-linecap: round;
+  }
+  
+  /* Sets the display property for the figure parts to none, temporarily hiding them */
+  .figure-part {
+    display: none;/*TEMPORARILY HIDING THE PARTS*/
+  }
+  
+  /* Sets the position, box-sizing, top, right, display, flex-direction, text-align, and margin properties for the wrong letters container */
+  .wrong-letters-container {/*THE AREA WHERE THE WHRONG LETTERS ARE SHOWN*/
+    box-sizing: content-box;
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    font-size: 100%;
+    text-align: center;
+    background-color: rgb(0, 0, 0);
+    background-size: contain;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  /* Sets the margin for the wrong letters container paragraphs */
+  .wrong-letters-container p {
+    margin: 0 0 5px;
+  }
+  
+  /* Sets the font size for the wrong letters container spans */
+  .wrong-letters-container span {
+    font-size: 24px;
+  }
+  
+  /* Sets the display, position, bottom, left, transform, and justify-content properties for the word container */
+  .word {
+    display: flex;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 100%;
+    text-align: center;
+    background-color: #000000;
+    background-size: contain;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+
+  /* Sets the border-bottom, display, font-size, align-items, justify-content, margin, height, and width properties for the letter elements */
+  .letter {
+    border-bottom: 3px solid rgb(255, 255, 255);
+    display: inline-flex;
+    font-size: 30px;
+    align-items: center;
+    justify-content: center;
+    margin: 0 3px;
+    height: 50px;
+    width: 20px;
+  }
+
+  /* Sets the background color, border-radius, box-shadow, padding, text-align, and display properties for the popup container */
+  .popup-container {
+    background-color: rgba(255, 255, 255, 0.408);
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    /* display: flex; */
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 100%;
+  }
+
+  /* Sets the background, border-radius, box-shadow, padding, and text-align properties for the popup */
+  .popup {
+    border-radius: 5px;
+    box-shadow: 0 15px 10px 3px rgba(0, 0, 0, 0.342);
+    padding: 20px;
+    text-align: center;
+    font-size: 100%;
+    background-color: #000000;
+    background-size: contain;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color:transparent;
+  }
+  
+  /* Sets the cursor, background-color, color, border, padding, font-size, and transform properties for the popup button */
+  .popup button {
+    cursor: pointer;
+    background-color:rgba(2, 207, 207, 0.671);
+    border: 0;
+    margin-top: 20px;
+    padding: 12px 20px;
+    font-size: 16px;
+    -webkit-background-clip:border-box;
+    -webkit-text-stroke-color: #000000;
+    -webkit-text-fill-color:transparent;
+  }
+  
+  /* Sets the transform property for the popup button when it is active */
+  .popup button:active {
+    transform: scale(0.98);
+  }
+  
+  /* Sets the outline property for the popup button when it is focused */
+  .popup button:focus {
+    outline: 0;
+  }
+  
+  /* Sets the background-color, border-radius, padding, position, transition, and transform properties for the notification container */
+  .notification-container {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 10px 10px 0 0;
+    padding: 15px 20px;
+    position: absolute;
+    bottom: -50px;
+    font-size: 100%;
+    text-align: center;
+    background-color:#ffffff ;
+    background-size: contain;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  /* Sets the margin and font-size properties for the notification container paragraph */
+  .notification-container p {
+    margin: 0;
+  }
+  
+  /* Sets the transform property for the notification container when it is shown */
+  .notification-container.show {
+    transform: translateY(-50px);
+  }

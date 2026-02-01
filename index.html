@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Declares the character encoding for the HTML, consist of different languages -->
+    <meta charset="UTF-8" />
+    <!-- Ensures that the HTML document is displayed correctly on different devices and screen sizes (Responsive design) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Allows the HTML document to be rendered in the latest version of Internet Explorer -->
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <!-- Links to an external CSS file called "style.css" -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- Sets the title of the HTML document to "Hangman" -->
+    <title>Hangman</title>
+    <link rel="icon" type="image/jfif" href="hangman.jfif">
+  </head>
+  <body class="Back">
+    <!-- Displays the title of the game -->
+    <div class="container">
+    <h1>Hangman</h1>
+    <!-- Prompts the user to enter a letter to find the hidden word -->
+    <p>Find the hidden word - Enter a letter</p>
+    <p id="hint"></p>
+  </div>
+    <!-- Contains the game elements, such as the hangman figure, incorrect guesses, and the word to be guessed -->
+    <div class="game-container">
+      <!-- Displays the hangman figure using SVG (Scalable Vector Graphics) it scales graphics without lowering quality -->
+      <svg height="250" width="200" class="figure-container">
+        <!-- Rod of the hangman figure -->
+        <line x1="60" y1="20" x2="140" y2="20" />
+        <line x1="140" y1="20" x2="140" y2="50" />
+        <line x1="60" y1="20" x2="60" y2="230" />
+        <line x1="20" y1="230" x2="100" y2="230" />
+      
+        <!-- Head of the hangman figure -->
+        <circle cx="140" cy="70" r="20" class="figure-part" />
+        <!-- Smiley face on the head -->
+        <circle cx="130" cy="65" r="2" class="figure-part" /> <!-- Left eye -->
+        <circle cx="150" cy="65" r="2" class="figure-part" /> <!-- Right eye -->
+        <path d="M 130 75 Q 140 85, 150 75" stroke="black" stroke-width="2" fill="none" class="figure-part" /> <!-- Smile -->
+      
+        <!-- Body of the hangman figure -->
+        <line x1="140" y1="90" x2="140" y2="150" class="figure-part" />
+        <!-- Arms of the hangman figure -->
+        <line x1="140" y1="120" x2="120" y2="100" class="figure-part" />
+        <line x1="140" y1="120" x2="160" y2="100" class="figure-part" />
+        <!-- Legs of the hangman figure -->
+        <line x1="140" y1="150" x2="120" y2="180" class="figure-part" />
+        <line x1="140" y1="150" x2="160" y2="180" class="figure-part" />
+      </svg>
+      <!-- Displays the incorrect guesses made by the user -->
+      <div class="wrong-letters-container">
+        <div id="wrong-letters"></div>
+      </div>
+
+      <!-- Displays the word to be guessed, with each letter hidden -->
+      <div class="word" id="word"></div>
+    </div>
+
+    <!-- Displays a container for the final message, such as "You won!" or "You lost!" -->
+    <div class="popup-container" id="popup-container">
+      <div class="popup">
+        <h2 id="final-message"></h2>
+        <h3 id="final-message-reveal-word"></h3>
+        <button id="play-button">Play Again</button>
+      </div>
+    </div>
+
+    <!-- Displays a notification if the user tries to enter a letter they have already guessed -->
+    <div class="notification-container" id="notification-container">
+      <p>You have already entered this letter</p>
+    </div>
+
+    <!-- Links to an external JavaScript file called "script.js" -->
+    <script src="script.js"></script>
+  </body>
+</html>
